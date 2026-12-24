@@ -6,6 +6,9 @@ num_points = 1024
 img_size = 256
 seed = 0
 
+def print_cost(iteration, positions, plan):
+    print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
+
 # unit disk as a 256-sided polygon
 t = np.linspace(0, 2*np.pi, 256, endpoint=False)
 disk = sdot.ConvexHull(np.c_[np.cos(t), np.sin(t)])
@@ -14,7 +17,7 @@ p = sdot.quantization(
     disk,                      # unit disk
     num_points,                # number of points
     seed=seed,
-    max_iter=6, tol=0
+    callback=print_cost
 )
 p = np.asarray(p) * 0.5 + 0.5
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)

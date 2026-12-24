@@ -6,11 +6,15 @@ num_points = 1024
 img_size = 256
 seed = 0
 
+def print_cost(iteration, positions, plan):
+    print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
+
 p = sdot.quantization(
     sdot.Box([0, 0], [1, 1]),  # uniform unit square
     num_points,                # number of points
     periodicity=False,         # Don't wrap
     seed=seed,
+    callback=print_cost
 )
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)
 
