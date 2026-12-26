@@ -8,10 +8,10 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
-Made with [uniform_circle.py](uniform_circle.py)
+Made with [uniform_disk.py](uniform_disk.py)
 |   |   |
 | :--- | :--- |
-| Uniform Disk | ![](out/uniform_circle_1024.png) |
+| Uniform Disk | ![](out/uniform_disk_1024.png) |
 
 Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
@@ -28,7 +28,7 @@ TODO:
 * put results here in the md file
 * make an image showing the proper density of the SAO spiral point set
  * still want to solve that if we can.
- * warping looks real bad (uniform_circle.py has it)
+ * warping looks real bad (uniform_disk.py has it)
  * maybe try making a circle image that has the right density?
  * could also pick a point at random within a "blue noise point in square" set and get the N closest points for desired N. That will give you N blue noise points in a circle, without favoring the edge of the circle or similar. Then can try warping that. This is rejection sampling. watch out for edge of square, unless doing toroidal logic and using toroidal bn
 * also want to try toroidal progressive point set for taa

@@ -28,9 +28,9 @@ p = sdot.quantization(
 p = np.asarray(p) * 0.5 + 0.5
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)
 
-print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/uniform_circle_{num_points}\n")
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/uniform_disk_{num_points}\n")
 
-np.savetxt(f"out/uniform_circle_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
+np.savetxt(f"out/uniform_disk_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -59,7 +59,7 @@ for u, v in p:
     img[y0:y1, x0:x1] *= 1.0 - blob
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-    f"out/uniform_circle_{num_points}.png")
+    f"out/uniform_disk_{num_points}.png")
 
 # Optional: remap to make density linear in radius
 if False:
@@ -100,4 +100,4 @@ if False:
         img[y0:y1, x0:x1] *= 1.0 - blob
 
     Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-        f"out/uniform_circle_remapped_{num_points}.png")
+        f"out/uniform_disk_remapped_{num_points}.png")

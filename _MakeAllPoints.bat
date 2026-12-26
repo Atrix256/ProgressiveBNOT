@@ -1,6 +1,6 @@
 python ./uniform_square_nowrap.py
 python ./uniform_square.py
-python ./uniform_circle.py
+python ./uniform_disk.py
 
 python ./image.py zebras.png 4096 512 512 0
 python ./image.py zebras.png 16384 512 512 0
