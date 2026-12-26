@@ -1,10 +1,10 @@
 # ProgressiveBNOT
 Making progressive blue noise with semi discrete optimal transport.
 
-|   | Points | Tiled |
-| :--- | :--- | :--- |
-| Uniform Square | ![](uniform_square_nowrap_1024.png) | ![](uniform_square_nowrap_1024_tiled.png) |
-| Uniform Square Toroidal | ![](uniform_square_1024.png) | ![](uniform_square_1024_tiled.png) |
+|   | Points | Tiled | Tiled Border |
+| :--- | :--- | :--- | :--- |
+| Uniform Square | ![](uniform_square_nowrap_1024.png) | ![](uniform_square_nowrap_1024_tiled.png) | ![](uniform_square_nowrap_1024_tiled_border.png) |
+| Uniform Square Toroidal | ![](uniform_square_1024.png) | ![](uniform_square_1024_tiled.png) | ![](uniform_square_1024_tiled_border.png) |
 
 |   |   |
 | :--- | :--- |
