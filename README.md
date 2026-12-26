@@ -8,10 +8,12 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
-Made with [uniform_disk.py](uniform_disk.py)
+Made with [uniform_disk.py](uniform_disk.py) and [uniform_disk_rejection.py](uniform_disk_rejection.py)
 |   |   |
 | :--- | :--- |
 | Uniform Disk | ![](out/uniform_disk_1024.png) |
+| Uniform Disk Rejection | ![](out/uniform_disk_rejection_1024.png) |
+
 
 Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
@@ -22,7 +24,6 @@ Made with [image.py](image.py)
 
 
 TODO:
-* make a uniform disk that makes uniform in square, and gets the N closest points to the center, then rescale. it uses rejection sampling instead of the other way.
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file
@@ -46,7 +47,8 @@ Blog notes:
 * can change seed to make different point sets
 * for stippling, looked WAY better after i splatted little gaussian blobs at fractional pixel locations, instead of making a black pixel at the integer rounded pixel locations (show the .old vs the result)
  * and mention connection to gaussian splats
-* uniform circle was made with geometry. you could do other shapes!
+* uniform disk was made with geometry. you could do other shapes!
+* uniform disk vs uniform disk rejection - the border is sharper with disk. stays away from edges instead of a cookie cutter out. No bias to keep away from the edge.
 
 How to generate blue noise wang tiles
 * To get a clean edge color, you make a temp image which has both sides of that edge, do a BN solve.
