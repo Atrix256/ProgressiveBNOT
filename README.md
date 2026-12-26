@@ -25,6 +25,7 @@ Made with [image.py](image.py)
 
 
 TODO:
+* make an image of disk with linear radius and try making points from that
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file

@@ -49,11 +49,23 @@ print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/uniform_disk_reje
 
 np.savetxt(f"out/uniform_disk_rejection_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
+def make_background(img_size, grey=0.85):
+    # pixel center offsets from the image center, in pixels
+    c = np.arange(img_size) + 0.5 - img_size / 2
+    dist = np.hypot(c[None, :], c[:, None])
+
+    # radius 0.5 in [0,1] space is img_size/2 pixels
+    # coverage ramps over 1 pixel at the edge, for antialiasing
+    coverage = np.clip(img_size / 2 - dist + 0.5, 0.0, 1.0)
+
+    # blend from white (1) to grey
+    return 1.0 - coverage * (1.0 - grey)
+
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
 radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
 
-img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+img = make_background(img_size)
 
 for u, v in p:
     # Fractional position in pixel units. Flips Y so 0 is bottom
@@ -94,7 +106,7 @@ if True:
     sigma = 0.7                        # blob size, in pixels
     radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
 
-    img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+    img = make_background(img_size)
 
     for u, v in p:
         # Fractional position in pixel units. Flips Y so 0 is bottom
