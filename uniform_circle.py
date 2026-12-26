@@ -2,6 +2,9 @@ import numpy as np
 import sdot
 from PIL import Image
 import os
+import time
+
+start_time = time.perf_counter()
 
 os.makedirs("out", exist_ok=True)
 
@@ -24,6 +27,8 @@ p = sdot.quantization(
 )
 p = np.asarray(p) * 0.5 + 0.5
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)
+
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/uniform_circle_{num_points}\n")
 
 np.savetxt(f"out/uniform_circle_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 

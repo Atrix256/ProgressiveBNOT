@@ -4,13 +4,22 @@ import sdot
 from PIL import Image
 from pathlib import Path
 import os
+import time
+
+start_time = time.perf_counter()
 
 os.makedirs("out", exist_ok=True)
 
-num_points = 4096 # 4096, 16384, 65536
-img_size = 512
-seed = 0
-density_file = "zebras.png" # zebras.png, tree.png, flower.png
+if len(sys.argv) < 6:
+    print("Usage: python image_square.py <filename> <num_points> <out_img_width> <out_img_height> <seed>")
+    sys.exit(1)
+
+density_file = sys.argv[1]  # Image file to use for density
+num_points = int(sys.argv[2])
+img_sizeX = int(sys.argv[3])
+img_sizeY = int(sys.argv[4])
+seed = int(sys.argv[5])
+
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density
 
@@ -42,22 +51,24 @@ p = sdot.quantization(
 # "/ extent" to keep its aspect ratio instead
 p = np.clip(np.asarray(p) / extent, 0.0, np.nextafter(1.0, 0.0))
 
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/image_square_{Path(density_file).stem}_{num_points}\n")
+
 np.savetxt(f"out/image_square_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
 radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
 
-img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+img = np.ones((img_sizeY, img_sizeX))  # 1 = white, 0 = black
 
 for u, v in p:
     # Fractional position in pixel units. Flips Y so 0 is bottom
-    cx = u * img_size
-    cy = (1.0 - v) * img_size
+    cx = u * img_sizeX
+    cy = (1.0 - v) * img_sizeY
 
     # Pixels touched by this blob, clipped to the image
-    x0, x1 = max(int(cx) - radius, 0), min(int(cx) + radius + 1, img_size)
-    y0, y1 = max(int(cy) - radius, 0), min(int(cy) + radius + 1, img_size)
+    x0, x1 = max(int(cx) - radius, 0), min(int(cx) + radius + 1, img_sizeX)
+    y0, y1 = max(int(cy) - radius, 0), min(int(cy) + radius + 1, img_sizeY)
 
     # Offsets from the point to the pixel centers (hence the + 0.5)
     dx = np.arange(x0, x1) + 0.5 - cx
