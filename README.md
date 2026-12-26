@@ -3,7 +3,7 @@ Making various kinds of blue noise with semi discrete optimal transport.
 
 made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_square.py](uniform_square.py)
 
-|   | Points | Tiled | Tiled Border |
+|   | Points | Tiled | Tiled With Border |
 | :--- | :--- | :--- | :--- |
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
@@ -11,10 +11,10 @@ made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_squa
 Made with [uniform_disk.py](uniform_disk.py) and [uniform_disk_rejection.py](uniform_disk_rejection.py)
 |   | Points | Remapped Linear Radius |
 | :--- | :--- | :--- |
-| Uniform Disk | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
-| Uniform Disk Rejection | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
-| Uniform Disk | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
-| Uniform Disk Rejection | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
+| Uniform Disk (1024) | ![](out/uniform_disk_1024.png) | ![](out/uniform_disk_remapped_1024.png) |
+| Uniform Disk Rejection (1024) | ![](out/uniform_disk_rejection_1024.png) | ![](out/uniform_disk_rejection_remapped_1024.png) |
+| Uniform Disk (11) | ![](out/uniform_disk_11.png) | ![](out/uniform_disk_remapped_11.png) |
+| Uniform Disk Rejection (11) | ![](out/uniform_disk_rejection_11.png) | ![](out/uniform_disk_rejection_remapped_11.png) |
 
 Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
