@@ -4,10 +4,10 @@ import sdot
 from PIL import Image
 from pathlib import Path
 
-num_points = 1024 #*64
+num_points = 65536 # 1024, 65536
 img_size = 512
 seed = 0
-density_file = "zebras.png"
+density_file = "zebras.png" # zebras.png, tree.png, flower.png
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density
 
@@ -42,9 +42,31 @@ p = np.clip(np.asarray(p) / extent, 0.0, np.nextafter(1.0, 0.0))
 np.savetxt(f"image_square_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 np.savetxt(f"image_square_{Path(density_file).stem}_{num_points}.h", p, delimiter="f, ", newline="f,\n", fmt="%.9g")
 
-# Save the points as a PNG image for visualization
-img = np.full((img_size, img_size), 255, dtype=np.uint8)
-px = np.clip((p[:, 0] * img_size).astype(int), 0, img_size - 1)
-py = np.clip(((1.0 - p[:, 1]) * img_size).astype(int), 0, img_size - 1)  # Flips Y so 0 is bottom
-img[py, px] = 0
-Image.fromarray(img).save(f"image_square_{Path(density_file).stem}_{num_points}.png")
+# Save the points as a PNG image, splatting a small gaussian at each one
+sigma = 0.7                        # blob size, in pixels
+radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
+
+img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+
+for u, v in p:
+    # Fractional position in pixel units. Flips Y so 0 is bottom
+    cx = u * img_size
+    cy = (1.0 - v) * img_size
+
+    # Pixels touched by this blob, clipped to the image
+    x0, x1 = max(int(cx) - radius, 0), min(int(cx) + radius + 1, img_size)
+    y0, y1 = max(int(cy) - radius, 0), min(int(cy) + radius + 1, img_size)
+
+    # Offsets from the point to the pixel centers (hence the + 0.5)
+    dx = np.arange(x0, x1) + 0.5 - cx
+    dy = np.arange(y0, y1) + 0.5 - cy
+
+    # The 2D gaussian is separable, peak value 1
+    blob = np.outer(np.exp(-dy**2 / (2 * sigma**2)),
+                    np.exp(-dx**2 / (2 * sigma**2)))
+
+    # Composite black over what's there, so overlaps never go below 0
+    img[y0:y1, x0:x1] *= 1.0 - blob
+
+Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
+    f"image_square_{Path(density_file).stem}_{num_points}.png")
