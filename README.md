@@ -30,7 +30,8 @@ Blog notes:
  * also link gaussian blue noise (link), which is also on the pareto frontier for state of the art
 * chekc out BNOT paper for more info including a way to keep from crystals forming (link to bnot)
  * bnot: https://geometry.caltech.edu/BlueNoise/bluenoise.html
-* how does semi discrete ot compare to lloyd relaxation? it has 2 optimizations in a loop.
+* this is useful for making representative points sets of a distribution, to init FAST. link IS FAST.
 * for a generic function, make it into a grid (image)
+* how does semi discrete ot compare to lloyd relaxation? it has 2 optimizations in a loop.
 * can change seed to make different point sets
 * for stippling, looked WAY better after i splatted little gaussian blobs at fractional pixel locations, instead of making a black pixel at the integer rounded pixel locations (show the .old vs the result)
