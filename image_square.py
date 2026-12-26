@@ -4,12 +4,12 @@ import sdot
 from PIL import Image
 from pathlib import Path
 
-num_points = 1024
-img_size = 256
+num_points = 1024 #*64
+img_size = 512
 seed = 0
-density_file = "tree.png"
+density_file = "zebras.png"
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
-density_floor = 1e-3   # minimum density
+density_floor = 1e-5   # minimum density
 
 def print_cost(iteration, positions, plan):
     print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
