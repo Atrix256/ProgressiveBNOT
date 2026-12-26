@@ -4,7 +4,7 @@ import sdot
 from PIL import Image
 from pathlib import Path
 
-num_points = 65536 # 1024, 65536
+num_points = 4096 # 4096, 16384, 65536
 img_size = 512
 seed = 0
 density_file = "zebras.png" # zebras.png, tree.png, flower.png

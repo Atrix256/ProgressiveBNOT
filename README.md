@@ -10,17 +10,20 @@ Making progressive blue noise with semi discrete optimal transport.
 | :--- | :--- |
 | Uniform Disk | ![](uniform_circle_1024.png) |
 
-|   | Source | 64K Points | 1K Points |
-| :--- | :--- | :--- | :--- |
-| Flower | ![](flower.png) | ![](image_square_flower_65536.png) | ![](image_square_flower_1024.png) |
-| Tree | ![](tree.png) | ![](image_square_tree_65536.png) | ![](image_square_tree_1024.png) |
-| Zebras | ![](zebras.png) | ![](image_square_zebras_65536.png) | ![](image_square_zebras_1024.png) |
+|   | Source | 64K Points | 16K Points | 4K Points |
+| :--- | :--- | :--- | :--- | :--- |
+| Flower | ![](flower.png) | ![](image_square_flower_65536.png) | ![](image_square_flower_16384.png) | ![](image_square_flower_4096.png) |
+| Tree | ![](tree.png) | ![](image_square_tree_65536.png) | ![](image_square_tree_16384.png) | ![](image_square_tree_4096.png) |
+| Zebras | ![](zebras.png) | ![](image_square_zebras_65536.png) | ![](image_square_zebras_16384.png) | ![](image_square_zebras_4096.png) |
 
 
 TODO:
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file
+* make an image showing the proper density of the SAO spiral point set
+ * still want to solve that if we can.
+ * maybe by warping a uniform point set (what warp?)
 
 Blog notes:
 * stealthy blue noise (link) is soa, but this is real easy and also high quality.
