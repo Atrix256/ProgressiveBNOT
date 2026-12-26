@@ -9,9 +9,13 @@ start_time = time.perf_counter()
 
 os.makedirs("out", exist_ok=True)
 
-num_points = 1024
-img_size = 256
-seed = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+if len(sys.argv) < 3:
+    print("Usage: python uniform_square.py <num_points> <img_size> [seed]")
+    sys.exit(1)
+
+num_points = int(sys.argv[1])
+img_size = int(sys.argv[2])
+seed = int(sys.argv[3]) if len(sys.argv) > 3 else 0
 
 def print_cost(iteration, positions, plan):
     print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
