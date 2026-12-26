@@ -33,9 +33,45 @@ tiled_img = np.tile(img, (2, 2))
 tiled_img = np.roll(tiled_img, (img_size // 2, img_size // 2), axis=(0, 1))
 Image.fromarray(tiled_img).save(f"uniform_square_{num_points}_tiled.png")
 
+# Save the points as a PNG image, splatting a small gaussian at each one
+sigma = 0.7                        # blob size, in pixels
+radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
+
+img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+
+for u, v in p:
+    # Fractional position in pixel units. Flips Y so 0 is bottom
+    cx = u * img_size
+    cy = (1.0 - v) * img_size
+
+    # Pixels touched by this blob, clipped to the image
+    x0, x1 = max(int(cx) - radius, 0), min(int(cx) + radius + 1, img_size)
+    y0, y1 = max(int(cy) - radius, 0), min(int(cy) + radius + 1, img_size)
+
+    # Offsets from the point to the pixel centers (hence the + 0.5)
+    dx = np.arange(x0, x1) + 0.5 - cx
+    dy = np.arange(y0, y1) + 0.5 - cy
+
+    # The 2D gaussian is separable, peak value 1
+    blob = np.outer(np.exp(-dy**2 / (2 * sigma**2)),
+                    np.exp(-dx**2 / (2 * sigma**2)))
+
+    # Composite black over what's there, so overlaps never go below 0
+    img[y0:y1, x0:x1] *= 1.0 - blob
+
+Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
+    f"uniform_square_{num_points}.png")
+
+# Save a 2x2 tiled version of the image that is toroidally shifted so that the original image is centered
+tiled_img = np.tile(img, (2, 2))
+tiled_img = np.roll(tiled_img, (img_size // 2, img_size // 2), axis=(0, 1))
+Image.fromarray(np.round(tiled_img * 255).astype(np.uint8)).save(
+    f"uniform_square_{num_points}_tiled.png")
+
 # draw an outline around the original image in the tiled image
-tiled_img[int(img_size*1/2), :] = 224
-tiled_img[int(img_size*3/2), :] = 224
-tiled_img[:, int(img_size*1/2)] = 224
-tiled_img[:, int(img_size*3/2)] = 224
-Image.fromarray(tiled_img).save(f"uniform_square_{num_points}_tiled_border.png")
+tiled_img[int(img_size*1/2), :] = 0.75
+tiled_img[int(img_size*3/2), :] = 0.75
+tiled_img[:, int(img_size*1/2)] = 0.75
+tiled_img[:, int(img_size*3/2)] = 0.75
+Image.fromarray(np.round(tiled_img * 255).astype(np.uint8)).save(
+    f"uniform_square_{num_points}_tiled_border.png")
