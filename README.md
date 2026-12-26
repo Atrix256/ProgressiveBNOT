@@ -1,15 +1,19 @@
 # ProgressiveBNOT
-Making progressive blue noise with semi discrete optimal transport.
+Making various kinds of blue noise with semi discrete optimal transport.
+
+made with [uniform_square_nowrap.py](uniform_square_nowrap.py) and [uniform_square.py](uniform_square.py)
 
 |   | Points | Tiled | Tiled Border |
 | :--- | :--- | :--- | :--- |
 | Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
 | Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
+Made with [uniform_circle.py](uniform_circle.py)
 |   |   |
 | :--- | :--- |
 | Uniform Disk | ![](out/uniform_circle_1024.png) |
 
+Made with [image.py](image.py)
 |   | Source | 64K Points | 16K Points | 4K Points |
 | :--- | :--- | :--- | :--- | :--- |
 | Flower | ![](flower.png) | ![](out/image_flower_65536.png) | ![](out/image_flower_16384.png) | ![](out/image_flower_4096.png) |
@@ -18,6 +22,7 @@ Making progressive blue noise with semi discrete optimal transport.
 
 
 TODO:
+* make a uniform disk that makes uniform in square, and gets the N closest points to the center, then rescale. it uses rejection sampling instead of the other way.
 * have a version that makes tiles from multiple images, and makes them seamless at the borders (could do wang tiles this way)
 * then make a version that orders the points for progressiveness
 * put results here in the md file
@@ -41,6 +46,7 @@ Blog notes:
 * can change seed to make different point sets
 * for stippling, looked WAY better after i splatted little gaussian blobs at fractional pixel locations, instead of making a black pixel at the integer rounded pixel locations (show the .old vs the result)
  * and mention connection to gaussian splats
+* uniform circle was made with geometry. you could do other shapes!
 
 How to generate blue noise wang tiles
 * To get a clean edge color, you make a temp image which has both sides of that edge, do a BN solve.
