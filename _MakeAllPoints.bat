@@ -2,14 +2,16 @@ python ./uniform_square_nowrap.py
 python ./uniform_square.py
 python ./uniform_circle.py
 
-python ./image_square.py zebras.png 4096 512 512 0
-python ./image_square.py zebras.png 16384 512 512 0
-python ./image_square.py zebras.png 65536 512 512 0
+python ./image.py zebras.png 4096 512 512 0
+python ./image.py zebras.png 16384 512 512 0
+python ./image.py zebras.png 65536 512 512 0
 
-python ./image_square.py flower.png 4096 512 512 0
-python ./image_square.py flower.png 16384 512 512 0
-python ./image_square.py flower.png 65536 512 512 0
+python ./image.py flower.png 4096 512 512 0
+python ./image.py flower.png 16384 512 512 0
+python ./image.py flower.png 65536 512 512 0
 
-python ./image_square.py tree.png 4096 512 512 0
-python ./image_square.py tree.png 16384 512 512 0
-python ./image_square.py tree.png 65536 512 512 0
+python ./image.py tree.png 4096 512 512 0
+python ./image.py tree.png 16384 512 512 0
+python ./image.py tree.png 65536 512 512 0
+
+python ./image.py blobnoise_2x1.png 16384 1024 512 0

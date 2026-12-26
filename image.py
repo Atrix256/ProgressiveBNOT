@@ -11,7 +11,7 @@ start_time = time.perf_counter()
 os.makedirs("out", exist_ok=True)
 
 if len(sys.argv) < 6:
-    print("Usage: python image_square.py <filename> <num_points> <out_img_width> <out_img_height> <seed>")
+    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> <seed>")
     sys.exit(1)
 
 density_file = sys.argv[1]  # Image file to use for density
@@ -51,9 +51,9 @@ p = sdot.quantization(
 # "/ extent" to keep its aspect ratio instead
 p = np.clip(np.asarray(p) / extent, 0.0, np.nextafter(1.0, 0.0))
 
-print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/image_square_{Path(density_file).stem}_{num_points}\n")
+print(f"\n{time.perf_counter() - start_time:.4f}s\nWriting out/image_{Path(density_file).stem}_{num_points}\n")
 
-np.savetxt(f"out/image_square_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
+np.savetxt(f"out/image_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -82,4 +82,4 @@ for u, v in p:
     img[y0:y1, x0:x1] *= 1.0 - blob
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-    f"out/image_square_{Path(density_file).stem}_{num_points}.png")
+    f"out/image_{Path(density_file).stem}_{num_points}.png")

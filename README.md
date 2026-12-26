@@ -12,9 +12,9 @@ Making progressive blue noise with semi discrete optimal transport.
 
 |   | Source | 64K Points | 16K Points | 4K Points |
 | :--- | :--- | :--- | :--- | :--- |
-| Flower | ![](flower.png) | ![](out/image_square_flower_65536.png) | ![](out/image_square_flower_16384.png) | ![](out/image_square_flower_4096.png) |
-| Tree | ![](tree.png) | ![](out/image_square_tree_65536.png) | ![](out/image_square_tree_16384.png) | ![](out/image_square_tree_4096.png) |
-| Zebras | ![](zebras.png) | ![](out/image_square_zebras_65536.png) | ![](out/image_square_zebras_16384.png) | ![](out/image_square_zebras_4096.png) |
+| Flower | ![](flower.png) | ![](out/image_flower_65536.png) | ![](out/image_flower_16384.png) | ![](out/image_flower_4096.png) |
+| Tree | ![](tree.png) | ![](out/image_tree_65536.png) | ![](out/image_tree_16384.png) | ![](out/image_tree_4096.png) |
+| Zebras | ![](zebras.png) | ![](out/image_zebras_65536.png) | ![](out/image_zebras_16384.png) | ![](out/image_zebras_4096.png) |
 
 
 TODO:
