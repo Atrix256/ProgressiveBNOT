@@ -3,6 +3,9 @@ import numpy as np
 import sdot
 from PIL import Image
 from pathlib import Path
+import os
+
+os.makedirs("out", exist_ok=True)
 
 num_points = 4096 # 4096, 16384, 65536
 img_size = 512
@@ -39,8 +42,7 @@ p = sdot.quantization(
 # "/ extent" to keep its aspect ratio instead
 p = np.clip(np.asarray(p) / extent, 0.0, np.nextafter(1.0, 0.0))
 
-np.savetxt(f"image_square_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
-np.savetxt(f"image_square_{Path(density_file).stem}_{num_points}.h", p, delimiter="f, ", newline="f,\n", fmt="%.9g")
+np.savetxt(f"out/image_square_{Path(density_file).stem}_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -69,4 +71,4 @@ for u, v in p:
     img[y0:y1, x0:x1] *= 1.0 - blob
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-    f"image_square_{Path(density_file).stem}_{num_points}.png")
+    f"out/image_square_{Path(density_file).stem}_{num_points}.png")

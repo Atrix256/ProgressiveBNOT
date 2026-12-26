@@ -1,6 +1,9 @@
 import numpy as np
 import sdot
 from PIL import Image
+import os
+
+os.makedirs("out", exist_ok=True)
 
 num_points = 1024
 img_size = 256
@@ -22,8 +25,7 @@ p = sdot.quantization(
 p = np.asarray(p) * 0.5 + 0.5
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)
 
-np.savetxt(f"uniform_circle_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
-np.savetxt(f"uniform_circle_{num_points}.h", p, delimiter="f, ", newline="f,\n", fmt="%.9g")
+np.savetxt(f"out/uniform_circle_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -52,7 +54,7 @@ for u, v in p:
     img[y0:y1, x0:x1] *= 1.0 - blob
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-    f"uniform_circle_{num_points}.png")
+    f"out/uniform_circle_{num_points}.png")
 
 # Optional: remap to make density linear in radius
 if False:
@@ -93,4 +95,4 @@ if False:
         img[y0:y1, x0:x1] *= 1.0 - blob
 
     Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-        f"uniform_circle_remapped_{num_points}.png")
+        f"out/uniform_circle_remapped_{num_points}.png")

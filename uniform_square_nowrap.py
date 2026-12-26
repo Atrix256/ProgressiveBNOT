@@ -1,6 +1,9 @@
 import numpy as np
 import sdot
 from PIL import Image
+import os
+
+os.makedirs("out", exist_ok=True)
 
 num_points = 1024
 img_size = 256
@@ -18,8 +21,7 @@ p = sdot.quantization(
 )
 p = np.asarray(p) % 1.0        # points can drift outside [0,1)
 
-np.savetxt(f"uniform_square_nowrap_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
-np.savetxt(f"uniform_square_nowrap_{num_points}.h", p, delimiter="f, ", newline="f,\n", fmt="%.9g")
+np.savetxt(f"out/uniform_square_nowrap_{num_points}.txt", p, delimiter=", ", newline=",\n", fmt="%.9g")
 
 # Save the points as a PNG image, splatting a small gaussian at each one
 sigma = 0.7                        # blob size, in pixels
@@ -48,13 +50,13 @@ for u, v in p:
     img[y0:y1, x0:x1] *= 1.0 - blob
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
-    f"uniform_square_nowrap_{num_points}.png")
+    f"out/uniform_square_nowrap_{num_points}.png")
 
 # Save a 2x2 tiled version of the image that is toroidally shifted so that the original image is centered
 tiled_img = np.tile(img, (2, 2))
 tiled_img = np.roll(tiled_img, (img_size // 2, img_size // 2), axis=(0, 1))
 Image.fromarray(np.round(tiled_img * 255).astype(np.uint8)).save(
-    f"uniform_square_nowrap_{num_points}_tiled.png")
+    f"out/uniform_square_nowrap_{num_points}_tiled.png")
 
 # draw an outline around the original image in the tiled image
 tiled_img[int(img_size*1/2), :] = 0.75
@@ -62,4 +64,4 @@ tiled_img[int(img_size*3/2), :] = 0.75
 tiled_img[:, int(img_size*1/2)] = 0.75
 tiled_img[:, int(img_size*3/2)] = 0.75
 Image.fromarray(np.round(tiled_img * 255).astype(np.uint8)).save(
-    f"uniform_square_nowrap_{num_points}_tiled_border.png")
+    f"out/uniform_square_nowrap_{num_points}_tiled_border.png")

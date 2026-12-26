@@ -3,18 +3,18 @@ Making progressive blue noise with semi discrete optimal transport.
 
 |   | Points | Tiled | Tiled Border |
 | :--- | :--- | :--- | :--- |
-| Uniform Square | ![](uniform_square_nowrap_1024.png) | ![](uniform_square_nowrap_1024_tiled.png) | ![](uniform_square_nowrap_1024_tiled_border.png) |
-| Uniform Square Toroidal | ![](uniform_square_1024.png) | ![](uniform_square_1024_tiled.png) | ![](uniform_square_1024_tiled_border.png) |
+| Uniform Square | ![](out/uniform_square_nowrap_1024.png) | ![](out/uniform_square_nowrap_1024_tiled.png) | ![](out/uniform_square_nowrap_1024_tiled_border.png) |
+| Uniform Square Toroidal | ![](out/uniform_square_1024.png) | ![](out/uniform_square_1024_tiled.png) | ![](out/uniform_square_1024_tiled_border.png) |
 
 |   |   |
 | :--- | :--- |
-| Uniform Disk | ![](uniform_circle_1024.png) |
+| Uniform Disk | ![](out/uniform_circle_1024.png) |
 
 |   | Source | 64K Points | 16K Points | 4K Points |
 | :--- | :--- | :--- | :--- | :--- |
-| Flower | ![](flower.png) | ![](image_square_flower_65536.png) | ![](image_square_flower_16384.png) | ![](image_square_flower_4096.png) |
-| Tree | ![](tree.png) | ![](image_square_tree_65536.png) | ![](image_square_tree_16384.png) | ![](image_square_tree_4096.png) |
-| Zebras | ![](zebras.png) | ![](image_square_zebras_65536.png) | ![](image_square_zebras_16384.png) | ![](image_square_zebras_4096.png) |
+| Flower | ![](flower.png) | ![](out/image_square_flower_65536.png) | ![](out/image_square_flower_16384.png) | ![](out/image_square_flower_4096.png) |
+| Tree | ![](tree.png) | ![](out/image_square_tree_65536.png) | ![](out/image_square_tree_16384.png) | ![](out/image_square_tree_4096.png) |
+| Zebras | ![](zebras.png) | ![](out/image_square_zebras_65536.png) | ![](out/image_square_zebras_16384.png) | ![](out/image_square_zebras_4096.png) |
 
 
 TODO:
@@ -24,6 +24,7 @@ TODO:
 * make an image showing the proper density of the SAO spiral point set
  * still want to solve that if we can.
  * warping looks real bad (uniform_circle.py has it)
+ * maybe try making a circle image that has the right density?
 * also want to try toroidal progressive point set for taa
 
 Blog notes:
