@@ -53,3 +53,44 @@ for u, v in p:
 
 Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
     f"uniform_circle_{num_points}.png")
+
+# Optional: remap to make density linear in radius
+if False:
+    # get vectors from center to each point
+    v = p - 0.5
+
+    # get the current radius, and the desired radius
+    r = np.hypot(v[:, 0], v[:, 1])
+    desired_r = np.square(r * 2.0) / 2.0
+
+    # make the new points
+    p = 0.5 + v * (desired_r / r)[:, np.newaxis]
+
+    # Save the points as a PNG image, splatting a small gaussian at each one
+    sigma = 0.7                        # blob size, in pixels
+    radius = int(np.ceil(3 * sigma))   # how far out to evaluate each blob
+
+    img = np.ones((img_size, img_size))  # 1 = white, 0 = black
+
+    for u, v in p:
+        # Fractional position in pixel units. Flips Y so 0 is bottom
+        cx = u * img_size
+        cy = (1.0 - v) * img_size
+
+        # Pixels touched by this blob, clipped to the image
+        x0, x1 = max(int(cx) - radius, 0), min(int(cx) + radius + 1, img_size)
+        y0, y1 = max(int(cy) - radius, 0), min(int(cy) + radius + 1, img_size)
+
+        # Offsets from the point to the pixel centers (hence the + 0.5)
+        dx = np.arange(x0, x1) + 0.5 - cx
+        dy = np.arange(y0, y1) + 0.5 - cy
+
+        # The 2D gaussian is separable, peak value 1
+        blob = np.outer(np.exp(-dy**2 / (2 * sigma**2)),
+                        np.exp(-dx**2 / (2 * sigma**2)))
+
+        # Composite black over what's there, so overlaps never go below 0
+        img[y0:y1, x0:x1] *= 1.0 - blob
+
+    Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
+        f"uniform_circle_remapped_{num_points}.png")

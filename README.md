@@ -23,15 +23,26 @@ TODO:
 * put results here in the md file
 * make an image showing the proper density of the SAO spiral point set
  * still want to solve that if we can.
- * maybe by warping a uniform point set (what warp?)
+ * warping looks real bad (uniform_circle.py has it)
+* also want to try toroidal progressive point set for taa
 
 Blog notes:
-* stealthy blue noise (link) is soa, but this is real easy and also high quality.
- * also link gaussian blue noise (link), which is also on the pareto frontier for state of the art
+* go in readme.md order for showing how to do it and results
+* stealthy blue noise (link) is soa, but this is real easy and also high quality. (https://dl.acm.org/doi/10.1145/3842562)
+ * also link gaussian blue noise (link), which is also on the pareto frontier for state of the art (https://doi.org/10.2312/cgvc.20241226)
 * chekc out BNOT paper for more info including a way to keep from crystals forming (link to bnot)
  * bnot: https://geometry.caltech.edu/BlueNoise/bluenoise.html
-* this is useful for making representative points sets of a distribution, to init FAST. link IS FAST.
-* for a generic function, make it into a grid (image)
+* this is useful for making representative points sets of a distribution
+ * like to init FAST. link IS FAST.
+ * for a generic function, make it into a grid (image)
 * how does semi discrete ot compare to lloyd relaxation? it has 2 optimizations in a loop.
 * can change seed to make different point sets
 * for stippling, looked WAY better after i splatted little gaussian blobs at fractional pixel locations, instead of making a black pixel at the integer rounded pixel locations (show the .old vs the result)
+ * and mention connection to gaussian splats
+
+How to generate blue noise wang tiles
+* To get a clean edge color, you make a temp image which has both sides of that edge, do a BN solve.
+ * that gives you the negative and positive side points to use as constraints for generating other tiles using that noise color.
+ ? are the corners a problem? probably
+
+! could make an infinite scroll / infinite zoom demo in gigi of these blue noise wang tiles
