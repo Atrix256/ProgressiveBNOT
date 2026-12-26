@@ -10,15 +10,15 @@ start_time = time.perf_counter()
 
 os.makedirs("out", exist_ok=True)
 
-if len(sys.argv) < 6:
-    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> <seed>")
+if len(sys.argv) < 5:
+    print("Usage: python image.py <filename> <num_points> <out_img_width> <out_img_height> [seed]")
     sys.exit(1)
 
 density_file = sys.argv[1]  # Image file to use for density
 num_points = int(sys.argv[2])
 img_sizeX = int(sys.argv[3])
 img_sizeY = int(sys.argv[4])
-seed = int(sys.argv[5])
+seed = int(sys.argv[5]) if len(sys.argv) > 5 else 0
 
 dark_is_dense = True  # False: bright areas get more points. True: stippling style
 density_floor = 1e-5   # minimum density

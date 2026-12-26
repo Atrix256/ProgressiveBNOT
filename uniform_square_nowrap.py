@@ -1,3 +1,4 @@
+import sys
 import numpy as np
 import sdot
 from PIL import Image
@@ -10,7 +11,7 @@ os.makedirs("out", exist_ok=True)
 
 num_points = 1024
 img_size = 256
-seed = 0
+seed = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 
 def print_cost(iteration, positions, plan):
     print(f"iteration {iteration}: W2^2 = {float(plan.cost):.9g}")
