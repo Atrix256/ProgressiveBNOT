@@ -25,6 +25,7 @@ TODO:
  * still want to solve that if we can.
  * warping looks real bad (uniform_circle.py has it)
  * maybe try making a circle image that has the right density?
+ * could also pick a point at random within a "blue noise point in square" set and get the N closest points for desired N. That will give you N blue noise points in a circle, without favoring the edge of the circle or similar. Then can try warping that. This is rejection sampling. watch out for edge of square, unless doing toroidal logic and using toroidal bn
 * also want to try toroidal progressive point set for taa
 
 Blog notes:
