@@ -1,5 +1,7 @@
 python ./uniform_square_nowrap.py 1024 256 0
 python ./uniform_square.py 1024 256 0
+python ./uniform_disk.py 11 256 0
+python ./uniform_disk_rejection.py 11 256 0
 python ./uniform_disk.py 1024 256 0
 python ./uniform_disk_rejection.py 1024 256 0
 

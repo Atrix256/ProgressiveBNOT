@@ -79,7 +79,7 @@ Image.fromarray(np.round(img * 255).astype(np.uint8)).save(
     f"out/uniform_disk_rejection_{num_points}.png")
 
 # Optional: remap to make density linear in radius
-if False:
+if True:
     # get vectors from center to each point
     v = p - 0.5
 
